@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direito de Família e Sucessões</title>
+
+  <style>
+    :root{
+      --bg: #071a2d;
+      --bg2:#041223;
+      --card:#081f33;
+      --stroke: rgba(255,255,255,.18);
+      --stroke2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --muted2: rgba(255,255,255,.55);
+      --gold: #d8b14a;
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 50% 20%, #0b2c49 0%, var(--bg) 48%, var(--bg2) 100%);
+      color: var(--text);
+    }
+
+    a{ color: inherit; text-decoration:none; }
+
+    .wrap{
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* ===== HERO ===== */
+    .hero{
+      position: relative;
+      min-height: 86vh;
+      display:flex;
+      align-items:center;
+      padding: 48px 0 24px;
+      overflow:hidden;
+    }
+
+    /* leve textura/blur no fundo */
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background:
+        radial-gradient(900px 500px at 40% 30%, rgba(255,255,255,.08), transparent 65%),
+        radial-gradient(700px 500px at 80% 30%, rgba(255,255,255,.06), transparent 70%);
+      filter: blur(2px);
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .hero-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 28px;
+      align-items:center;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand img{
+      width: 190px;
+      height:auto;
+    }
+
+    .hero h1{
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height:1.08;
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .hero h2{
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+
+    .hero p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height:1.6;
+      max-width: 560px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #1a1a1a;
+      font-weight: 800;
+      border: 0;
+      cursor:pointer;
+      box-shadow: 0 12px 28px rgba(216,177,74,.18);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.02); }
+
+    .btn svg{ width: 18px; height: 18px; }
+
+    .hero-right{
+      position:relative;
+      display:flex;
+      justify-content:flex-end;
+      align-items:flex-end;
+      min-height: 420px;
+    }
+
+    .lawyer{
+      width: min(420px, 92%);
+      height:auto;
+      filter: drop-shadow(0 18px 38px rgba(0,0,0,.55));
+      border-radius: 22px;
+    }
+
+    /* ===== SECTION TITLES ===== */
+    .section{
+      padding: 64px 0;
+    }
+
+    .section.dark{
+      background: rgba(0,0,0,.35);
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .title{
+      text-align:center;
+      font-size: 28px;
+      margin: 0 0 26px;
+      font-weight: 900;
+      letter-spacing:.2px;
+    }
+
+    /* ===== CARDS GRID ===== */
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.02) 100%);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card.center{
+      text-align:center;
+      padding: 26px 22px;
+    }
+
+    .iconbox{
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin: 0 auto 12px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--stroke2);
+    }
+
+    .iconbox svg{
+      width: 22px;
+      height: 22px;
+      opacity:.9;
+    }
+
+    .card h3{
+      margin: 6px 0 10px;
+      font-size: 14px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.68);
+      font-weight: 800;
+    }
+
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height:1.55;
+      font-size: 13.5px;
+    }
+
+    /* ===== CTA ===== */
+    .cta{
+      text-align:center;
+      margin-top: 34px;
+    }
+
+    .cta small{
+      display:block;
+      margin-bottom: 14px;
+      color: var(--muted2);
+      font-weight: 700;
+      letter-spacing:.2px;
+    }
+
+    /* ===== MAP BOX ===== */
+    .mapbox{
+      background: rgba(255,255,255,.25);
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+    }
+
+    .maphead{
+      padding: 18px 18px 10px;
+      background: rgba(255,255,255,.18);
+    }
+
+    .maphead h3{
+      margin:0 0 6px;
+      font-size: 24px;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .maphead p{
+      margin:0;
+      color: rgba(255,255,255,.9);
+      font-weight: 700;
+    }
+
+    .map iframe{
+      width:100%;
+      height: 320px;
+      border:0;
+      display:block;
+    }
+
+    /* ===== ABOUT (WHITE) ===== */
+    .about{
+      background:#f6f6f6;
+      color:#1a1a1a;
+    }
+
+    .about-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items:start;
+      padding: 56px 0;
+    }
+
+    .about h2{
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .about h3{
+      margin: 0 0 18px;
+      font-size: 18px;
+      color:#333;
+      font-weight: 800;
+    }
+
+    .about p{
+      margin: 0 0 14px;
+      line-height:1.7;
+      color:#333;
+    }
+
+    .about strong{ font-weight: 900; }
+
+    .portrait{
+      width:100%;
+      border-radius: 18px;
+      box-shadow: 0 18px 38px rgba(0,0,0,.18);
+    }
+
+    /* ===== FOOTER ===== */
+    footer{
+      background: #071a2d;
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 34px 0;
+    }
+
+    .footer-grid{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 18px;
+      flex-wrap:wrap;
+    }
+
+    .footer-left img{
+      width: 200px;
+      height:auto;
+      opacity:.95;
+    }
+
+    .footer-right{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      color: rgba(255,255,255,.80);
+      font-weight: 700;
+    }
+
+    .fline{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+
+    .fline svg{ width:16px; height:16px; opacity:.9; }
+
+    /* ===== WhatsApp floating ===== */
+    .wafloat{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#25D366;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      z-index: 50;
+      transition: transform .15s ease;
+    }
+    .wafloat:hover{ transform: translateY(-2px); }
+    .wafloat svg{ width: 28px; height: 28px; fill:#fff; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .hero-right{ justify-content:center; min-height: 280px; }
+      .grid-4{ grid-template-columns: 1fr 1fr; }
+      .about-grid{ grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px){
+      .grid-2{ grid-template-columns: 1fr; }
+      .grid-4{ grid-template-columns: 1fr; }
+      .brand img{ width: 160px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="brand">
+          <img src="../assets/img/logo.png" alt="Logo" />
+        </div>
+
+        <h1>Advogado Especialista em<br>Direito de Família e Sucessões</h1>
+
+        <h2>Está passando por um momento delicado familiar? Conte com a ajuda do seu advogado.</h2>
+
+        <p>
+          Atuação personalizada e sensível em casos que envolvem relações familiares e sucessórias,
+          oferecendo segurança jurídica, celeridade e acolhimento em todas as etapas.
+        </p>
+
+        <!-- Troque o número do WhatsApp abaixo -->
+        <a class="btn" href="https://wa.me/5531999761700?text=Olá!%20Quero%20atendimento%20em%20Direito%20de%20Família%20e%20Sucessões." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.8L2 22l4.4-1.1A11 11 0 0 0 20.5 3.5Zm-8.6 17.9a9 9 0 0 1-4.6-1.3l-.3-.2-2.7.7.7-2.6-.2-.3a9 9 0 1 1 7.1 3.7Zm5.2-6.7c-.3-.2-1.6-.8-1.8-.9s-.4-.2-.6.1-.7.9-.8 1.1-.3.2-.6.1a7.3 7.3 0 0 1-2.1-1.3 7.8 7.8 0 0 1-1.5-1.9c-.1-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.6-1.5-.8-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3a12.6 12.6 0 0 0 4.9 4.3c.6.3 1 .5 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2s-.2-.2-.5-.3Z"/></svg>
+          Fale com o Advogado
+        </a>
+      </div>
+
+      <div class="hero-right">
+        <!-- Foto do advogado -->
+        <img class="lawyer" src="../assets/img/advogado.png" alt="Foto do advogado" />
+      </div>
+    </div>
+  </header>
+
+  <!-- COMO PODEMOS AJUDAR -->
+  <section class="section dark">
+    <div class="wrap">
+      <h2 class="title">Como podemos te ajudar?</h2>
+
+      <div class="grid-2">
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M16 11a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M5 20c0-3 3-5 8-5s8 2 8 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M8.5 11.2a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0Z" stroke="currentColor" stroke-width="1.7" opacity=".7"/>
+              <path d="M1.8 20c.2-2.3 2-3.7 5-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </div>
+          <h3>Direito de Família</h3>
+          <p>Divórcio, união estável, guarda, pensão alimentícia e regulamentação de visitas, buscando soluções justas e pacíficas.</p>
+        </article>
+
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 3h10v18H7V3Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 7h6M9 10h6M9 13h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+              <path d="M12 21v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Inventário e Partilha de Bens</h3>
+          <p>Inventários judiciais e extrajudiciais com foco em agilidade, organização e divisão justa do patrimônio.</p>
+        </article>
+
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 3h10v18H7V3Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 7h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+              <path d="M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+              <path d="M9 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+            </svg>
+          </div>
+          <h3>Alvarás Judiciais</h3>
+          <p>Atuação na obtenção de alvarás para levantamento de valores, liberação de contas e autorizações necessárias.</p>
+        </article>
+
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 4h10v16H7V4Z" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9 8h6M9 12h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+              <path d="M10 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".8"/>
+            </svg>
+          </div>
+          <h3>Testamentos e Planejamento Sucessório</h3>
+          <p>Estratégias para proteger o patrimônio e reduzir conflitos futuros entre herdeiros (testamentos, doações e planos).</p>
+        </article>
+      </div>
+
+      <div class="cta">
+        <small>Entre em contato imediatamente com o Advogado Especialista</small>
+        <a class="btn" href="https://wa.me/5531999761700?text=Olá!%20Quero%20atendimento%20em%20Família%20e%20Sucessões." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.8L2 22l4.4-1.1A11 11 0 0 0 20.5 3.5Zm-8.6 17.9a9 9 0 0 1-4.6-1.3l-.3-.2-2.7.7.7-2.6-.2-.3a9 9 0 1 1 7.1 3.7Zm5.2-6.7c-.3-.2-1.6-.8-1.8-.9s-.4-.2-.6.1-.7.9-.8 1.1-.3.2-.6.1a7.3 7.3 0 0 1-2.1-1.3 7.8 7.8 0 0 1-1.5-1.9c-.1-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.6-1.5-.8-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.3a12.6 12.6 0 0 0 4.9 4.3c.6.3 1 .5 1.4.6.6.2 1.1.2 1.5.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.2s-.2-.2-.5-.3Z"/></svg>
+          Fale com o Advogado
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENDEREÇO + MAPA -->
+  <section class="section">
+    <div class="wrap">
+      <div class="mapbox">
+        <div class="maphead">
+          <h3>Atendimento Presencial com horário marcado</h3>
+          <p>R. Lisboa, 51 - Jardim Balneario, Contagem - MG, 32110-300</p>
+        </div>
+
+        <div class="map">
+          <!-- Troque o src pelo seu mapa -->
+          <iframe 
+          src="https://www.google.com/maps?q=R.%20Lisboa%2051%20Jardim%20Balneario%Contagem%20MG&output=embed"
+          width="200%" 
+          height="350" 
+          style="border:0;" 
+          loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE ESCOLHER -->
+  <section class="section dark">
+    <div class="wrap">
+      <h2 class="title">Por que escolher o Escritório?</h2>
+
+      <div class="grid-4">
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Atendimento Humanizado</h3>
+          <p>Cada caso tratado com respeito, discrição e sensibilidade, buscando a solução mais equilibrada.</p>
+        </article>
+
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"
+                    stroke="currentColor" stroke-width="1.7" />
+              <path d="M9.5 12l1.8 1.8L15.8 9.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Segurança Jurídica</h3>
+          <p>Atuação técnica e precisa, com estratégia e clareza para decisões seguras.</p>
+        </article>
+
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Agilidade e Eficiência</h3>
+          <p>Processos conduzidos com organização para reduzir prazos e burocracias.</p>
+        </article>
+
+        <article class="card center">
+          <div class="iconbox">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"
+                    stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M7 8h10M7 12h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Acompanhamento Transparente</h3>
+          <p>Comunicação constante e clara para você acompanhar cada etapa com confiança.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE (BRANCO) -->
+  <section class="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>Dr. Marcelo Gomes da Silva</h2>
+        <h3>S.G.A</h3>
+
+        <p>
+          Sou advogado especializado em <strong>Direito de Família e Sucessões</strong>, com atuação voltada à
+          resolução de conflitos familiares, inventários, partilhas, testamentos, alvarás e planejamento sucessório.
+        </p>
+
+        <p>
+          Meu compromisso é conduzir cada caso com sensibilidade, respeito e estratégia, buscando soluções justas,
+          ágeis e seguras para preservar o patrimônio e os vínculos familiares.
+        </p>
+
+        <p>
+          Formado em Direito pela <strong>()</strong> e pós-graduado em <strong>()</strong>,
+          uno conhecimento técnico e visão prática para conduzir demandas com clareza, eficiência e foco em resultados.
+        </p>
+      </div>
+
+      <div>
+        <img class="lawyer" src="../assets/img/advogado.png" alt="Foto do advogado" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="footer-left">
+        <img src="../assets/img/logo.png" alt="Logo">
+      </div>
+
+      <div class="footer-right">
+        <div class="fline">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>marcelo@sgassessoria.com.br</span>
+        </div>
+
+        <div class="fline">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h3l2 5-2 1c1 3 3 5 6 6l1-2 5 2v3c0 1-1 2-2 2C10 20 4 14 4 6c0-1 1-3 3-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>(31) 99978-1700</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp flutuante -->
+  <a class="wafloat" href="https://wa.me/5531999761700?text=Olá!%20Quero%20atendimento." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32">
+      <path d="M19.11 17.44c-.28-.14-1.64-.81-1.9-.9-.25-.09-.44-.14-.62.14-.18.28-.71.9-.87 1.09-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.28-.02-.43.12-.57.12-.12.28-.32.41-.48.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.48-.07-.14-.62-1.49-.85-2.04-.22-.53-.45-.46-.62-.46h-.53c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.3s.98 2.67 1.12 2.85c.14.18 1.93 2.95 4.68 4.13.65.28 1.16.45 1.56.57.65.2 1.25.17 1.72.1.52-.08 1.64-.67 1.87-1.31.23-.64.23-1.19.16-1.31-.07-.12-.25-.2-.53-.34M16.02 3C9.39 3 4 8.39 4 15.02c0 2.35.68 4.54 1.85 6.39L4 29l7.77-1.79a12 12 0 0 0 4.25.78C22.65 28 28 22.61 28 15.98 28 9.35 22.65 3 16.02 3m0 22.01c-1.39 0-2.74-.29-4-.85l-.29-.13-4.6 1.06 1.06-4.48-.15-.3a9.98 9.98 0 0 1-1.52-5.29c0-5.52 4.48-10 10-10 5.52 0 10 4.48 10 10 0 5.52-4.48 10-10 10"/>
+    </svg>
+  </a>
+
+</body>
+</html>
